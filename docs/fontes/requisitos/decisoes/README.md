@@ -21,6 +21,7 @@ Registro oficial das decisões do Conecta Campus: respostas do professor e escol
 | 0.1 | 24/11/2026 | Max Zimmermann dos Reis | DEC-28 (Redis como projeção da agenda e das filas), da tarefa RDS-01. Nenhuma outra DEC mudou. Sem aprovação. |
 | 0.1 | 25/11/2026 | Max Zimmermann dos Reis | DEC-28: a coluna CR aponta o [CR-09](../mudancas/CR-09-fila-de-pendentes-e-contagens.md), aberto na RDS-08. Nenhuma DEC mudou. Sem aprovação. |
 | 0.1 | 25/11/2026 | Max Zimmermann dos Reis | DEC-28: a coluna CR aponta também o [CR-10](../mudancas/CR-10-ranking-de-espacos.md), aberto na RDS-12. Nenhuma DEC mudou. Sem aprovação. |
+| 0.1 | 01/12/2026 | Max Zimmermann dos Reis | DEC-29 (deploy em nuvem no Render e na Vercel), da tarefa INF-10. Nenhuma outra DEC mudou. Sem aprovação. |
 
 ## Estados
 
@@ -69,6 +70,7 @@ O estado da decisão é diferente da versão e do estado do arquivo (`0.1 • Ra
 | DEC-26 | O usuário autenticado pode trocar a própria senha | Decidida | 16/11/2026 | Max Zimmermann dos Reis (grupo) | decidida em 16/11/2026 | Voltar a deixar a troca fora do escopo tira o RF-41 e seus filhos, a US-21 e a alternativa A4.4 do UC-02 ([impacto](../rastreabilidade/impacto-por-dec.md#dec-26)). | [CR-06](../mudancas/CR-06-trocar-a-propria-senha.md) | — | [DEC-26](DEC-26.md) |
 | DEC-27 | O Gestor gerencia usuários pela tela: perfil e situação da conta | Decidida | 16/11/2026 | Max Zimmermann dos Reis (grupo) | decidida em 16/11/2026 | Voltar a deixar a gestão de usuários só com a administração tira o RF-42, o RF-43 e seus filhos, a US-22, o UC-23 e as RN-18 e RN-19 ([impacto](../rastreabilidade/impacto-por-dec.md#dec-27)). | [CR-07](../mudancas/CR-07-gestao-de-usuarios.md) | — | [DEC-27](DEC-27.md) |
 | DEC-28 | O Redis guarda projeções da agenda e das filas; o PostgreSQL segue como fonte da verdade | Adotada provisoriamente | 24/11/2026 | Max Zimmermann dos Reis (grupo) | adotada em 24/11/2026 | Descartar a projeção deixa a agenda lida só do PostgreSQL; nenhum RF, UC, US ou CA depende dela até a RDS-08 abrir o CR e o RF próprios ([impacto](../rastreabilidade/impacto-por-dec.md#dec-28)). | — (extra técnico) | [CR-09](../mudancas/CR-09-fila-de-pendentes-e-contagens.md), [CR-10](../mudancas/CR-10-ranking-de-espacos.md) | [DEC-28](DEC-28.md) |
+| DEC-29 | Deploy em nuvem: backend no Render e frontend na Vercel, com PostgreSQL e Redis gerenciados no Render | Adotada provisoriamente | 01/12/2026 | Max Zimmermann dos Reis (grupo) | adotada em 01/12/2026 | Descartar o deploy em nuvem remove `render.yaml`, `vercel.json` e o start da nuvem; a avaliação local não muda, e nenhum RF, UC, US ou CA depende dela. | — (extra de infraestrutura) | — | [DEC-29](DEC-29.md) |
 
 A [pauta da Aula 7](pauta-aula-7.md) (06/11/2026) levou ao professor as DECs com prazo nessa data e os pontos a confirmar; as respostas e o resultado de cada item estão na [seção Resultado](pauta-aula-7.md#resultado).
 
