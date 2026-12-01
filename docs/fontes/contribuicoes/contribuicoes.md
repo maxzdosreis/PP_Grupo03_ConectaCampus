@@ -11,6 +11,7 @@
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 0.1 | 19/11/2026 | Max Zimmermann dos Reis | Criação (DOC-06): texto gerado a partir das evidências do repositório. Sem aprovação. |
+| 0.1 | 01/12/2026 | Max Zimmermann dos Reis | `docs/contribuicoes.pdf` gerado (2 páginas, A4, margens de 2 cm, corpo 11 pt); corrigido "masi" → "mais"; a seção 1 deixa de citar uma "seção 4" que não existe. Sem aprovação. |
 
 Este cabeçalho não entra no PDF. O PDF é montado à mão a partir do trecho entre os marcadores `corpo:inicio` e `corpo:fim`.
 
@@ -23,7 +24,7 @@ Integrantes: Eduardo Almeida da Cunha, Kelvin Fraga da Silva, Matheus Cezar Sant
 
 ## 1. Como foi construído
 
-O quadro usa só registros do repositório em 19/11/2026: o backlog do grupo (campo de responsável por tarefa), o histórico do Git (commits sem merge, por pasta), os registros do levantamento, os cabeçalhos dos documentos e o roteiro da apresentação. A autoria de commit é uma evidência, não prova de contribuição: o nome registrado pode refletir uma máquina ou uma conta compartilhada, e as contagens abaixo dizem "registrado em nome de", sem concluir quem fez de fato. O backlog e os commits usam o nome curto "Max"; os merges usam "Max Zimmermann dos Reis"; ligar o nome curto ao nome completo é uma confirmação pedida na seção 4. Onde não há registro, a célula diz "sem registro".
+O quadro usa só registros do repositório em 19/11/2026: o backlog do grupo (campo de responsável por tarefa), o histórico do Git (commits sem merge, por pasta), os registros do levantamento, os cabeçalhos dos documentos e o roteiro da apresentação. A autoria de commit é uma evidência, não prova de contribuição: o nome registrado pode refletir uma máquina ou uma conta compartilhada, e as contagens abaixo dizem "registrado em nome de", sem concluir quem fez de fato. O backlog e os commits usam o nome curto "Max"; os merges usam "Max Zimmermann dos Reis"; ligar o nome curto ao nome completo depende de confirmação do grupo. Onde não há registro, a célula diz "sem registro".
 
 ## 2. Quadro por frente e por pessoa
 
@@ -42,7 +43,7 @@ Backlog: 78 tarefas, 146 pontos; 73 tarefas (139 pontos) com o responsável "Max
 
 **Eduardo Almeida da Cunha.** As fontes registram o nome como aprovador nos cabeçalhos dos documentos de requisitos e do MOD-04, todos em versão 0.1 sem aprovação registrada, e como falante dos slides 3 e 4 na proposta do roteiro. Não há tarefa no backlog nem commit em seu nome. Implementou algumas tarefas do projeto e ajudou bastante na parte de documentação.
 
-**Kelvin Fraga da Silva.** As fontes registram o nome como "Integrante" no cabeçalho do MOD-04 e como falante dos slides 5 e 6 na proposta do roteiro. Não há tarefa no backlog nem commit em seu nome. Implementou algumas tarefas masi básicas do projeto e ajudou bastante na parte de documentação.
+**Kelvin Fraga da Silva.** As fontes registram o nome como "Integrante" no cabeçalho do MOD-04 e como falante dos slides 5 e 6 na proposta do roteiro. Não há tarefa no backlog nem commit em seu nome. Implementou algumas tarefas mais básicas do projeto e ajudou bastante na parte de documentação.
 
 **Matheus Cezar Santos.** As fontes registram o nome como revisor nos cabeçalhos dos documentos de requisitos e do MOD-04, todos em versão 0.1 sem revisão registrada, e como falante dos slides 7 e 8 na proposta do roteiro. Não há tarefa no backlog nem commit em seu nome. Ajudou somente na documentação do projeto, mas fez praticamente toda.
 
