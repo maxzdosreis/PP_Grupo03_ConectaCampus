@@ -210,6 +210,19 @@ curl http://localhost:8000/api/auth/me/ -H "Authorization: Bearer $ACCESS"
 
 Sem token, com token malformado ou expirado → **401** `NAO_AUTENTICADO`.
 
+## Primeiro Gestor sem terminal
+
+Num deploy sem acesso ao terminal (como o plano gratuito de um provedor de nuvem), o primeiro Gestor sai do comando `garantir_gestor_inicial`, que lê quatro variáveis de ambiente: `GESTOR_INICIAL_NOME`, `GESTOR_INICIAL_MATRICULA`, `GESTOR_INICIAL_EMAIL` e `GESTOR_INICIAL_SENHA`.
+
+- **Idempotente:** sem nenhuma das quatro, diz "nada a fazer"; com o e-mail já cadastrado (sem diferenciar caixa), não muda nada, nem a senha nem o perfil. Por isso pode rodar a cada start (`backend/iniciar_em_nuvem.sh`).
+- **Mesmas regras do cadastro:** `DadosDeCadastro` e a política de senha; um valor inválido para com a mensagem do domínio ("Gestor inicial inválido: ..."), sem criar nada. Algumas variáveis sem as outras também param, citando as que faltam.
+- Cria um `GESTOR` com `is_staff` e `is_superuser`, como o `createsuperuser`, pela mesma função `contas/gestor_inicial.py::criar_gestor` que os dados de exemplo usam. A senha nunca aparece na saída.
+- Depois do primeiro start, apague as quatro variáveis do provedor.
+
+```bash
+docker compose exec -e GESTOR_INICIAL_NOME="Gestora da Demonstração" -e GESTOR_INICIAL_MATRICULA=9000001 -e GESTOR_INICIAL_EMAIL=gestora@exemplo.com -e GESTOR_INICIAL_SENHA=troque-por-uma-senha-forte backend python manage.py garantir_gestor_inicial
+```
+
 ## Onde mexer
 
 | Para mudar… | Arquivo |
@@ -223,5 +236,6 @@ Sem token, com token malformado ou expirado → **401** `NAO_AUTENTICADO`.
 | Gestão de usuários (regras, ordem e trava) | `domain/gestao.py`, `application/casos_de_uso.py` (`AlterarUsuario`), `infrastructure/repositorio_django.py` (`alterar_sob_trava`), `api/urls_usuarios.py` |
 | Limites de tentativas | `api/limites.py` e `LIMITE_*`, `NUM_PROXIES` e `CACHES` no `config/settings.py` |
 | Admin do Django | `admin.py` |
+| Primeiro Gestor sem terminal | `gestor_inicial.py` e `management/commands/garantir_gestor_inicial.py` |
 
 Testes em `contas/tests/`: domínio sem banco, `CadastrarSolicitante` com os fakes de `fakes.py`, o contrato do repositório (contra o Django e o fake) e a API (`test_api_cadastro.py`, `test_api_autenticacao.py`, com os casos de token adulterado, expirado e de usuário desativado).

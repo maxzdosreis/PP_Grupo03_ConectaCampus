@@ -14,6 +14,7 @@ Para cada DEC, tudo o que muda se a resposta for diferente da opção adotada: R
 | [DEC-05](#dec-05) | Decidida | 1 | 1 | 7 | 15 | 15 (0) | decidida: outra resposta só por CR (comportamental) |
 | [DEC-07](#dec-07) | Decidida | 6 | 0 | 4 | 22 | 22 (0) | decidida: outra resposta só por CR (comportamental) |
 | [DEC-28](#dec-28) | Adotada provisoriamente | 0 | 0 | 0 | 0 | 0 (0) | editorial |
+| [DEC-29](#dec-29) | Adotada provisoriamente | 0 | 0 | 0 | 0 | 0 (0) | editorial |
 | [DEC-01](#dec-01) | Decidida | 0 | 0 | 0 | 0 | 0 (0) | decidida: outra resposta só por CR (comportamental) |
 | [DEC-02](#dec-02) | Decidida | 0 | 0 | 0 | 0 | 0 (0) | decidida: outra resposta só por CR (comportamental) |
 | [DEC-03](#dec-03) | Decidida | 0 | 0 | 0 | 0 | 0 (0) | decidida: outra resposta só por CR (comportamental) |
@@ -131,6 +132,28 @@ Para cada DEC, tudo o que muda se a resposta for diferente da opção adotada: R
 | **Opção adotada** | **a) Papéis.** O PostgreSQL é a fonte da verdade das reservas, e a restrição de exclusão `reservas_reserva_sem_sobreposicao_no_espaco` continua sendo a guarda final contra conflito de horário. O Redis guarda só **projeções**, que podem ser reconstruídas a partir do PostgreSQL. O Redis nunca decide conflito, e não há pré-checagem de conflito em script Lua sobre a projeção. **b) Estruturas e chaves** (nomes lógicos). O prefixo é o que o projeto já usa em `contas/api/limites.py`: o `KEY_PREFIX` `conecta-campus` das `CACHES` e a versão padrão do cache do Django, de modo que a chave física é `conecta-campus:1:<nome lógico>`. `agenda:espaco:{id}:{data}` é um Sorted Set com score igual ao início da reserva em minutos; `reservas:pendentes` é um Sorted Set com score igual ao momento da solicitação; `reservas:situacao:{situacao}` é um Set de ids de reserva. **c) Falhas.** A leitura da agenda cai para o PostgreSQL quando a chave não existe ou o Redis falha, e nunca responde 503 por causa disso. A escrita da projeção acontece depois do commit; se falhar, só vai para o log, a reserva fica salva e a projeção se corrige pelo comando de reconstrução ou na próxima leitura. É diferente do limite de tentativas, que continua falhando fechado com 503 ([RNF-F12](../requisitos/rnf.md#rnf-f12) não muda). **d) Persistência.** O Redis padrão continua sem persistência. Um override opcional do Compose com AOF existe só para a demonstração (RDS-09); como a projeção é reconstruível, perder o Redis não perde dado. **e) Escopo essencial:** porta e adaptador da agenda, sincronização depois do commit, leitura com fallback, comando `reconstruir_agenda_redis`, fila de pendentes e contagens, persistência opcional, testes e medição (RDS-03 a RDS-10). **Opcionais:** cache de espaço em Hash com TTL e ranking de espaços (RDS-11 e RDS-12). A resposta da API de ocupação do dia não muda de formato. **f)** A consulta do Gestor à fila e às contagens (RDS-08) é funcionalidade nova: exige um CR e um RF próprios, abertos na própria RDS-08, e fica fora do que esta DEC decide. **g) Fora do escopo:** mover reservas, usuários ou espaços para o Redis como banco primário; pub/sub e filas de mensagens; pré-checagem de conflito no Redis. |
 | **Responsável** | Max Zimmermann dos Reis (grupo). |
 | **Prazo** | Adotada em 24/11/2026; confirmação do grupo pendente. |
+| **Tipo de mudança se a resposta for outra** | editorial |
+| **Regressão estimada** | 0 TAs a rever (0 manuais), de 0 CAs em 0 histórias: 0 CAs dependem diretamente da DEC e 0 verificam os RF afetados |
+
+- **RF:** nenhum
+- **RNF:** nenhum
+- **UC (passo, alternativa ou exceção):** nenhum
+- **US:** —
+- **CA que dependem da DEC:** —
+- **CA dos RF afetados (regressão):** —
+- **TA:** —
+- **Endpoint ou tela:** nenhum
+- **Código:** nenhum
+
+## <a id="dec-29"></a>DEC-29 · Deploy em nuvem: backend no Render e frontend na Vercel, com PostgreSQL e Redis gerenciados no Render
+
+| Campo | Conteúdo |
+|---|---|
+| **Estado** | Adotada provisoriamente ([ficha](../decisoes/DEC-29.md)) |
+| **Pergunta** | Onde publicar o sistema para uma demonstração na internet, sem mudar o caminho da avaliação (`docker compose up` local) e sem perder a restrição de exclusão do PostgreSQL contra reservas sobrepostas? |
+| **Opção adotada** | **a) Backend no Render**, serviço web Docker com o mesmo `Dockerfile.prod` da INF-08 (gunicorn e WhiteNoise, sem nginx), descrito no Blueprint `render.yaml` da raiz (fora do ZIP). **b) PostgreSQL 16 e Redis gerenciados no próprio Render** (Render Postgres e Render Key Value), na mesma região e acessíveis só pela rede interna. **c) Frontend na Vercel**, build do Vite com `VITE_API_URL` absoluta apontando para a API no Render, e `vercel.json` com o rewrite da SPA. **d) Tudo por variável de ambiente**, com o comportamento local como padrão: o código só ganhou a porta por `PORT` (`servir.sh`), o start da nuvem (`iniciar_em_nuvem.sh`: migrate, Gestor inicial e servidor) e o comando idempotente `garantir_gestor_inicial`. Regras de negócio e o tratamento do 401 no frontend não mudam. **e) Duas origens:** com o token em `localStorage` e o cabeçalho `Authorization`, basta o CORS (`CORS_ALLOWED_ORIGINS` com o domínio da Vercel); não há cookie entre domínios. |
+| **Responsável** | Max Zimmermann dos Reis (grupo). |
+| **Prazo** | Adotada em 01/12/2026; confirmação do grupo pendente. |
 | **Tipo de mudança se a resposta for outra** | editorial |
 | **Regressão estimada** | 0 TAs a rever (0 manuais), de 0 CAs em 0 histórias: 0 CAs dependem diretamente da DEC e 0 verificam os RF afetados |
 

@@ -14,6 +14,7 @@ Perguntas que o grupo leva à Aula 7: as DECs com prazo em 06/11/2026 e os ponto
 | 0.1 | 06/11/2026 | Max Zimmermann dos Reis | Respostas da Aula 7 registradas: resposta do professor e data em cada DEC, decisão do grupo separada onde a resposta não cobriu tudo, conclusão com o CR e a tarefa, tabela de pontos preenchida, entrega e apresentação e a seção Resultado (GES-02). Sem aprovação. |
 | 0.1 | 10/11/2026 | Max Zimmermann dos Reis | Contagens de CAs e TAs por DEC (DEC-05, DEC-06, DEC-07, DEC-09 e DEC-13) depois da aplicação dos CR-01 a CR-04 na especificação (REQ-13); a DEC-07 passa a ter o RF-05 e o RF-06 e as US-05 e US-06. Respostas e opções sem mudança. Sem aprovação. |
 | 0.1 | 24/11/2026 | Max Zimmermann dos Reis | Seção da DEC-28 (adotada depois da Aula 7, não perguntada), exigida pelo gerador da rastreabilidade para toda DEC não decidida (RDS-01). Nada das respostas da Aula 7 mudou. Sem aprovação. |
+| 0.1 | 01/12/2026 | Max Zimmermann dos Reis | Seção da DEC-29 (adotada depois da Aula 7, não perguntada), exigida pelo gerador da rastreabilidade (INF-10). Nada das respostas da Aula 7 mudou. Sem aprovação. |
 
 ## Decisões com prazo em 06/11/2026
 
@@ -127,6 +128,13 @@ Fora da pauta; cada resposta virou uma DEC nova, já decidida.
 - **Pergunta:** o Redis pode guardar projeções da agenda e das filas, mantendo o PostgreSQL como fonte da verdade das reservas? É um extra técnico do Trabalho G2, fora das seis funcionalidades mínimas.
 - **Adotado:** sim; o Redis guarda só o que se reconstrói a partir do PostgreSQL, e a restrição de exclusão do banco segue como guarda final contra conflito de horário ([DEC-28](DEC-28.md)).
 - **Se a resposta for outra:** 0 CAs e 0 TAs em 0 histórias; nenhum RF, UC, US ou CA depende da DEC ([impacto](../rastreabilidade/impacto-por-dec.md#dec-28)).
+- **Resposta do professor:** não perguntada. Fica aqui porque o gerador da rastreabilidade lista na pauta toda DEC ainda não decidida; não foi levada à Aula 7.
+
+### <a id="dec-29"></a>DEC-29 — Deploy em nuvem: backend no Render e frontend na Vercel, com PostgreSQL e Redis gerenciados no Render
+
+- **Pergunta:** onde publicar o sistema para uma demonstração na internet, sem mudar a avaliação local e sem perder a restrição de exclusão do PostgreSQL? É um extra de infraestrutura, fora das seis funcionalidades mínimas.
+- **Adotado:** backend Docker no Render, PostgreSQL 16 e Redis (Key Value) gerenciados no Render, frontend na Vercel; tudo por variável de ambiente, com o comportamento local como padrão ([DEC-29](DEC-29.md)).
+- **Se a resposta for outra:** 0 CAs e 0 TAs em 0 histórias; nenhum RF, UC, US ou CA depende da DEC ([impacto](../rastreabilidade/impacto-por-dec.md#dec-29)).
 - **Resposta do professor:** não perguntada. Fica aqui porque o gerador da rastreabilidade lista na pauta toda DEC ainda não decidida; não foi levada à Aula 7.
 
 ## Resultado

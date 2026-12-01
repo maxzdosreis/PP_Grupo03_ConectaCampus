@@ -4,10 +4,9 @@ from datetime import date, datetime, timedelta
 
 from compartilhado.domain.erros import ErroDeDominio
 from contas.api.dependencias import cadastrar_solicitante
-from contas.domain.cadastro import DadosDeCadastro
 from contas.domain.perfil import PerfilUsuario
+from contas.gestor_inicial import criar_gestor
 from contas.infrastructure.models import Usuario
-from contas.infrastructure.politica_de_senha import PoliticaDeSenhaDjango
 from contas.infrastructure.repositorio_django import RepositorioUsuariosDjango
 from espacos.api.dependencias import (
     cadastrar_espaco,
@@ -78,12 +77,11 @@ def garantir_reservas(hoje: date, agora: datetime) -> ResultadoDaEtapa:
 
 
 def _criar_gestor(usuario: UsuarioDeExemplo) -> None:
-    dados = DadosDeCadastro(
-        nome=usuario.nome, matricula=usuario.matricula, email=usuario.email
-    )
-    PoliticaDeSenhaDjango().validar(usuario.senha, dados)
-    Usuario.objects.create_superuser(
-        dados.email, usuario.senha, nome=dados.nome, matricula=dados.matricula
+    criar_gestor(
+        nome=usuario.nome,
+        matricula=usuario.matricula,
+        email=usuario.email,
+        senha=usuario.senha,
     )
 
 

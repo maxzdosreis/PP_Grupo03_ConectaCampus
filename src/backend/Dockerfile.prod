@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Usuário sem privilégios (com home, que o gunicorn usa): o servidor não roda como root.
 RUN useradd --system --create-home --uid 10001 aplicacao
 COPY --chown=aplicacao . .
+RUN chmod +x servir.sh iniciar_em_nuvem.sh
 
 # Estáticos do admin do Django, com o manifesto do whitenoise. O settings só usa esse
 # armazenamento com o modo de produção ligado e, nele, exige valores válidos: os de baixo
@@ -25,10 +26,6 @@ RUN DJANGO_MODO_PRODUCAO=1 DJANGO_DEBUG=False \
 USER aplicacao
 EXPOSE 8000
 
-# Workers e timeout por variável. Forma shell de propósito: expande as variáveis; o exec
-# mantém o gunicorn como PID 1.
-CMD exec gunicorn config.wsgi:application \
-    --bind 0.0.0.0:8000 \
-    --workers "${GUNICORN_WORKERS:-3}" \
-    --timeout "${GUNICORN_TIMEOUT:-30}" \
-    --access-logfile -
+# Workers, timeout e porta por variável, em servir.sh (PORT: o Render injeta; sem ela, 8000).
+# iniciar_em_nuvem.sh (migrate + Gestor inicial + servir.sh) é o start do render.yaml (INF-10).
+CMD ["./servir.sh"]

@@ -99,6 +99,10 @@ docker compose up --build -V frontend
 
 Instale pacotes dentro do container (`docker compose run --rm --no-deps frontend npm install -D <pacote>`), para o `package-lock.json` sair do Linux: o Dockerfile roda `npm ci`, que exige o lock.
 
+### Build de produção fora do Docker
+
+O endereço da API entra no JavaScript **no build** (`VITE_API_URL`, lida por `api/cliente.ts`). No modo de produção do compose ela é `/api`, relativa, porque o nginx serve a tela e a API na mesma origem. Numa hospedagem estática separada da API (como a Vercel), defina-a no ambiente de build com o endereço absoluto, com `/api` e sem barra no final (ex.: `https://<servico>.onrender.com/api`), e libere a origem da tela em `CORS_ALLOWED_ORIGINS` do backend. `vercel.json` traz o build (`npm ci` e `npm run build`, saída `dist`), o rewrite de todas as rotas para `index.html` (o `BrowserRouter` precisa dele para abrir `/reservas/1` direto) e os mesmos cabeçalhos do `nginx.conf`. O token continua no `localStorage` e vai no cabeçalho `Authorization`: não há cookie entre domínios.
+
 ## Onde mexer
 
 | Para mudar… | Arquivo |

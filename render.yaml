@@ -1,0 +1,83 @@
+databases:
+  - name: conecta-campus-db
+    databaseName: conecta_campus
+    user: conecta_campus
+    plan: free
+    region: virginia
+    postgresMajorVersion: "16"
+    ipAllowList: []
+
+services:
+  - type: keyvalue
+    name: conecta-campus-redis
+    plan: free
+    region: virginia
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+
+  - type: web
+    name: conecta-campus-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerContext: ./src/backend
+    dockerfilePath: ./src/backend/Dockerfile.prod
+    dockerCommand: ./iniciar_em_nuvem.sh
+    healthCheckPath: /api/health/
+    buildFilter:
+      paths:
+        - src/backend/**
+    envVars:
+      - key: DJANGO_MODO_PRODUCAO
+        value: "1"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_HTTPS
+        value: "1"
+      - key: DJANGO_NUM_PROXIES
+        value: "1"
+      - key: GUNICORN_WORKERS
+        value: "2"
+      - key: GUNICORN_TIMEOUT
+        value: "30"
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GESTOR_INICIAL_NOME
+        sync: false
+      - key: GESTOR_INICIAL_MATRICULA
+        sync: false
+      - key: GESTOR_INICIAL_EMAIL
+        sync: false
+      - key: GESTOR_INICIAL_SENHA
+        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: conecta-campus-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: conecta-campus-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: conecta-campus-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: conecta-campus-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: conecta-campus-db
+          property: password
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: conecta-campus-redis
+          property: connectionString
